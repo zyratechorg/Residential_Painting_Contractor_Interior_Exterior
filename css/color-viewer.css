@@ -1,0 +1,373 @@
+/* ==========================================================================
+   PERSONAL COLOR VIEWER & ATELIER COLOR ENGINE STYLES
+   Inspired by Benjamin Moore Personal Color Viewer
+   ========================================================================== */
+
+.color-viewer-container {
+  background-color: var(--color-chalk);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+
+.viewer-header-toolbar {
+  background-color: var(--color-ink);
+  color: var(--color-chalk);
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.viewer-title-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.viewer-badge {
+  background-color: var(--color-clay);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-xs);
+}
+
+.viewer-room-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.room-tab-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--color-chalk);
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.room-tab-btn:hover,
+.room-tab-btn.active {
+  background-color: var(--color-clay);
+  border-color: var(--color-clay);
+  color: #fff;
+}
+
+/* Main Studio Layout: Canvas / Room Stage on Left + Palette Controls on Right */
+.viewer-workspace {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  min-height: 600px;
+}
+
+.viewer-stage {
+  position: relative;
+  background-color: #222;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+}
+
+.viewer-room-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+/* Surface Tint Overlays using dynamic blend modes */
+.viewer-tint-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.65;
+  transition: background-color 0.4s ease, opacity 0.4s ease;
+}
+
+.viewer-accent-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: color-burn;
+  opacity: 0.4;
+  transition: background-color 0.4s ease;
+}
+
+.viewer-sheen-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+  opacity: 0.15;
+}
+
+/* Interactive Surface Markers */
+.surface-marker {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background-color: rgba(25, 25, 25, 0.85);
+  backdrop-filter: blur(8px);
+  border: 2px solid var(--color-chalk);
+  border-radius: 50%;
+  color: var(--color-chalk);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  z-index: 15;
+}
+
+.surface-marker:hover,
+.surface-marker.active {
+  transform: scale(1.2);
+  background-color: var(--color-clay);
+  border-color: #fff;
+}
+
+.marker-label {
+  position: absolute;
+  left: 42px;
+  background-color: var(--color-ink);
+  color: var(--color-chalk);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: var(--radius-xs);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.surface-marker:hover .marker-label,
+.surface-marker.active .marker-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Right Control Panel */
+.viewer-panel {
+  background-color: var(--color-chalk);
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.panel-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-section {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Surface Selector Tabs */
+.surface-selector-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.surface-btn {
+  background-color: var(--color-linen);
+  border: 1px solid var(--color-border);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition-fast);
+}
+
+.surface-btn:hover,
+.surface-btn.active {
+  background-color: var(--color-ink);
+  color: var(--color-chalk);
+  border-color: var(--color-ink);
+}
+
+/* Color Collection Selector */
+.palette-category-select {
+  margin-bottom: 1.25rem;
+}
+
+/* Swatch Grid */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.color-swatch-item {
+  aspect-ratio: 1;
+  border-radius: var(--radius-xs);
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-swatch-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.color-swatch-item.active {
+  border-color: var(--color-ink);
+  transform: scale(1.05);
+}
+
+.color-swatch-item.active::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* Finish Sheen Selector */
+.finish-selector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.finish-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background-color: var(--color-linen);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.finish-option:hover,
+.finish-option.active {
+  background-color: var(--color-ink);
+  color: var(--color-chalk);
+  border-color: var(--color-ink);
+}
+
+.finish-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.finish-sheen {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+/* Specification Summary Card */
+.palette-summary-card {
+  background-color: var(--color-sand);
+  padding: 1.25rem;
+  border-radius: var(--radius-xs);
+  margin-top: 1rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.summary-row:last-child {
+  margin-bottom: 0;
+}
+
+.summary-label {
+  color: var(--color-muted);
+}
+
+.summary-val {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* Responsive for Viewer */
+@media (max-width: 1024px) {
+  .viewer-workspace {
+    grid-template-columns: 1fr;
+  }
+  
+  .viewer-stage {
+    min-height: 400px;
+  }
+  
+  .viewer-panel {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+}

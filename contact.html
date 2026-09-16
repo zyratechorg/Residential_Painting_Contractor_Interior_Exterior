@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Free Estimate | The Color Atelier</title>
+  <meta name="description" content="Request a complimentary in-home or digital painting estimate. Share your property details, upload photos, and schedule your color consultation.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/color-viewer.css">
+  <style>
+    .upload-preview-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .upload-thumb {
+      width: 70px;
+      height: 70px;
+      border-radius: var(--radius-xs);
+      object-fit: cover;
+      border: 1px solid var(--color-border);
+      position: relative;
+    }
+    .form-step-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-clay);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header (≤ 1024px: LOGO + HAMBURGER ONLY) -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" aria-label="The Color Atelier Home">
+        <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)"/>
+          <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)" fill-opacity="0.9"/>
+          <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+        </svg>
+        <span>THE COLOR ATELIER</span>
+      </a>
+
+      <!-- Desktop Navigation (> 1024px) - Strictly Single Line -->
+      <nav class="desktop-nav-wrap">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="nav-link">Home 1</a></li>
+          <li><a href="home-2.html" class="nav-link">Home 2</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="color-consultation.html" class="nav-link">Studio</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="pricing-guide.html" class="nav-link">Pricing</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta-group">
+        <!-- RTL Direction Toggle (Opposing Horizontal Arrows) -->
+        <button class="header-icon-btn btn-rtl-toggle" title="Toggle RTL Direction" aria-label="Toggle Text Direction">
+          <i data-lucide="arrow-left-right" style="width:17px;height:17px;"></i>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button class="header-icon-btn btn-theme-toggle" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+          <i data-lucide="moon" style="width:17px;height:17px;"></i>
+        </button>
+
+        <a href="contact.html" class="btn-atelier btn-atelier-primary">
+          <span>Free Estimate</span>
+          <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+        </a>
+
+        <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile/Tablet Drawer Menu (≤ 1024px) -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="drawer-menu-label">Navigation</span>
+        <div class="d-flex align-items-center gap-2">
+          <button class="header-icon-btn btn-rtl-toggle" aria-label="Toggle RTL Direction" title="Toggle RTL">
+            <i data-lucide="arrow-left-right" style="width:16px;height:16px;"></i>
+          </button>
+          <button class="header-icon-btn btn-theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+            <i data-lucide="moon" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="drawer-nav-list">
+      <li><a href="index.html" class="drawer-link"><span class="link-num">01A</span> Home 1 (Cinematic)</a></li>
+      <li><a href="home-2.html" class="drawer-link"><span class="link-num">01B</span> Home 2 (Studio Edition)</a></li>
+      <li><a href="services.html" class="drawer-link"><span class="link-num">02</span> Services</a></li>
+      <li><a href="color-consultation.html" class="drawer-link"><span class="link-num">03</span> Color Consultation</a></li>
+      <li><a href="projects.html" class="drawer-link"><span class="link-num">04</span> Projects</a></li>
+      <li><a href="pricing-guide.html" class="drawer-link"><span class="link-num">05</span> Pricing Guide</a></li>
+      <li><a href="contact.html" class="drawer-link active"><span class="link-num">06</span> Contact / Free Estimate</a></li>
+    </ul>
+
+    <div class="drawer-footer">
+      <a href="contact.html" class="btn-atelier btn-atelier-clay w-100 drawer-cta-btn">
+        <span>Request Free Estimate</span>
+        <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+      </a>
+      <div style="font-size: 0.8rem; color: var(--color-muted); text-align: center;">
+        Direct Inquiries: <a href="tel:8005552656" style="color:var(--color-ink); font-weight:600;">(800) 555-COLOR</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="page-header-content" data-aos="fade-up">
+        <span class="hero-eyebrow" style="color:var(--color-clay);">Start Your Project</span>
+        <h1>Request A Free Estimate</h1>
+        <p>
+          Tell us about your residential project. We provide comprehensive itemized proposals with zero pressure and zero hidden costs.
+        </p>
+      </div>
+    </section>
+
+    <!-- Estimate Form & Studio Contact Section -->
+    <section class="section-padding bg-linen">
+      <div class="container">
+        <div class="row g-5">
+          
+          <!-- Contact & Proposal Form (Left / Col-lg-8) -->
+          <div class="col-lg-8" data-aos="fade-right">
+            <div class="card-editorial p-4 p-lg-5" style="border:1px solid var(--color-border); box-shadow:var(--shadow-lift);">
+              
+              <!-- Pre-filled Notice if coming from Color Viewer or Pricing Calculator -->
+              <div id="prefillAlert" style="display:none; background:var(--color-sand); border-left:4px solid var(--color-clay); padding:1rem 1.25rem; margin-bottom:2rem; border-radius:var(--radius-xs);">
+                <strong style="color:var(--color-ink); display:block; font-size:0.9rem;"><i data-lucide="sparkles" style="width:16px;height:16px;color:var(--color-clay);margin-right:6px;"></i>Custom Estimate Configuration Loaded</strong>
+                <span id="prefillAlertText" style="font-size:0.82rem; color:var(--color-muted);"></span>
+              </div>
+
+              <form id="estimateRequestForm">
+                
+                <!-- Section 1: Property & Service -->
+                <div class="form-step-pill">
+                  <span>01</span>
+                  <span>Property & Service Scope</span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="propertyType" class="form-label-atelier">Property Type *</label>
+                      <select id="propertyType" class="form-select-atelier" required>
+                        <option value="Single Family Home">Single Family Residence / Estate</option>
+                        <option value="Luxury Penthouse">Luxury Penthouse / Condominium</option>
+                        <option value="Historic Brownstone">Historic Townhome / Brownstone</option>
+                        <option value="Architectural New Build">Architectural New Construction</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="serviceType" class="form-label-atelier">Primary Discipline *</label>
+                      <select id="serviceType" class="form-select-atelier" required>
+                        <option value="Interior Painting">Interior Architectural Painting</option>
+                        <option value="Exterior Painting">Exterior Weather Protection</option>
+                        <option value="Cabinet Refinishing">Cabinet Lacquer Refinishing</option>
+                        <option value="Heritage Millwork">Fine Heritage Millwork & Trim</option>
+                        <option value="Full Estate Transformation">Complete Interior & Exterior Package</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="approxSqft" class="form-label-atelier">Approximate Square Footage / Rooms</label>
+                      <input type="text" class="form-control-atelier" id="approxSqft" placeholder="e.g. 2,400 sq.ft or 4 Bedrooms">
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="targetDate" class="form-label-atelier">Preferred Target Start Date</label>
+                      <input type="date" class="form-control-atelier" id="targetDate">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 2: Photo Upload & Visual Inspiration -->
+                <div class="form-step-pill mt-5">
+                  <span>02</span>
+                  <span>Photos & Spatial Details (Optional)</span>
+                </div>
+
+                <div class="form-group-atelier">
+                  <label class="form-label-atelier">Upload Room or Exterior Photos</label>
+                  <div class="upload-dropzone" id="photoDropzone">
+                    <i data-lucide="image-plus" style="width:36px;height:36px; color:var(--color-clay); margin-bottom:0.75rem;"></i>
+                    <p style="font-weight:600; color:var(--color-ink); margin-bottom:0.25rem;">Drag & drop photos here, or click to browse</p>
+                    <span style="font-size:0.75rem; color:var(--color-muted);">Supports JPG, PNG, WEBP (Up to 5 images)</span>
+                    <input type="file" id="fileUploadInput" multiple accept="image/*" style="display:none;">
+                  </div>
+                  <div class="upload-preview-container" id="uploadPreviewWrap"></div>
+                </div>
+
+                <div class="form-group-atelier">
+                  <label for="projectNotes" class="form-label-atelier">Project Notes / Specific Needs</label>
+                  <textarea class="form-control-atelier" id="projectNotes" rows="3" placeholder="Tell us about ceiling heights, existing wall damage, trim condition, or desired Benjamin Moore palette tones..."></textarea>
+                </div>
+
+                <!-- Color Consultation Checkbox -->
+                <div class="form-check my-4">
+                  <input class="form-check-input" type="checkbox" id="checkColorConsult" checked style="accent-color:var(--color-clay);">
+                  <label class="form-check-label" for="checkColorConsult" style="font-size:0.9rem; color:var(--color-ink);">
+                    <strong>Include In-Home Architectural Color Consultation</strong>
+                    <span class="d-block text-muted" style="font-size:0.8rem;">Complimentary on contracted projects over $3,500.</span>
+                  </label>
+                </div>
+
+                <!-- Section 3: Contact Information -->
+                <div class="form-step-pill mt-5">
+                  <span>03</span>
+                  <span>Your Contact Information</span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="clientName" class="form-label-atelier">Full Name *</label>
+                      <input type="text" class="form-control-atelier" id="clientName" placeholder="e.g. Eleanor Vance" required>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="clientPhone" class="form-label-atelier">Phone Number *</label>
+                      <input type="tel" class="form-control-atelier" id="clientPhone" placeholder="e.g. (310) 555-0192" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="clientEmail" class="form-label-atelier">Email Address *</label>
+                      <input type="email" class="form-control-atelier" id="clientEmail" placeholder="e.g. eleanor@vance-design.com" required>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group-atelier mb-0">
+                      <label for="propertyAddress" class="form-label-atelier">Property Address / City *</label>
+                      <input type="text" class="form-control-atelier" id="propertyAddress" placeholder="e.g. 840 Beverly Crest, Beverly Hills" required>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-atelier btn-atelier-clay w-100 py-3 mt-3" id="submitEstimateBtn">
+                  <span>Submit Free Estimate Request</span>
+                  <i data-lucide="send" style="width:16px;height:16px;"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Studio Information & Direct Contact (Right / Col-lg-4) -->
+          <div class="col-lg-4" data-aos="fade-left">
+            <div class="card-editorial p-4 p-lg-5 mb-4">
+              <span class="card-number">DIRECT ATELIER ACCESS</span>
+              <h3 class="card-title">Studio Direct</h3>
+              <p>Prefer to speak directly with our Senior Estimator or Principal Color Architect?</p>
+              
+              <div class="mt-4 pt-3 border-top">
+                <div class="footer-contact-item mb-3">
+                  <i data-lucide="phone" style="width:20px;height:20px; color:var(--color-clay);"></i>
+                  <div>
+                    <strong style="color:var(--color-ink); display:block;">Call Direct Hotline</strong>
+                    <a href="tel:8005552656" style="color:var(--color-clay); font-weight:600;">(800) 555-COLOR / (800) 555-2656</a>
+                    <span style="font-size:0.75rem; color:var(--color-muted); display:block;">Mon – Sat: 7:30 AM – 6:30 PM PST</span>
+                  </div>
+                </div>
+
+                <div class="footer-contact-item mb-3">
+                  <i data-lucide="mail" style="width:20px;height:20px; color:var(--color-clay);"></i>
+                  <div>
+                    <strong style="color:var(--color-ink); display:block;">Architectural Inquiries</strong>
+                    <a href="mailto:studio@thecoloratelier.com" style="color:var(--color-clay); font-weight:600;">studio@thecoloratelier.com</a>
+                  </div>
+                </div>
+
+                <div class="footer-contact-item">
+                  <i data-lucide="map-pin" style="width:20px;height:20px; color:var(--color-clay);"></i>
+                  <div>
+                    <strong style="color:var(--color-ink); display:block;">Design Studio & Showroom</strong>
+                    <span>840 Atelier Boulevard, Suite 400<br>Design District, CA 90210</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust Badge Box -->
+            <div class="card-editorial p-4" style="background-color:var(--color-chalk);">
+              <span class="card-number">CONTRACTOR CREDENTIALS</span>
+              <h4 style="font-size:1.2rem; margin-bottom:1rem;">Licensed, Bonded & Insured</h4>
+              <ul class="card-specs-list mb-0">
+                <li><i data-lucide="shield-check" style="width:16px;height:16px;color:var(--color-clay);"></i> California State License #CA-984210</li>
+                <li><i data-lucide="shield-check" style="width:16px;height:16px;color:var(--color-clay);"></i> $5,000,000 Commercial General Liability</li>
+                <li><i data-lucide="shield-check" style="width:16px;height:16px;color:var(--color-clay);"></i> EPA Lead-Safe Certified Firm (NAT-8491)</li>
+                <li><i data-lucide="shield-check" style="width:16px;height:16px;color:var(--color-clay);"></i> 10-Year Craftsmanship Guarantee</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Success Confirmation Modal -->
+  <div class="modal fade" id="estimateSuccessModal" tabindex="-1" aria-labelledby="estimateSuccessModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--color-chalk); border-radius: var(--radius-sm); border: 1px solid var(--color-border); padding: 1.5rem;">
+        <div class="modal-body text-center p-4">
+          <div style="width:70px; height:70px; background:linear-gradient(135deg, var(--color-clay) 0%, var(--color-moss) 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; color:#fff; box-shadow: 0 8px 24px rgba(184, 111, 82, 0.35);">
+            <i data-lucide="check" style="width:36px;height:36px;"></i>
+          </div>
+          <span class="hero-eyebrow" style="color:var(--color-clay);">Request Confirmed</span>
+          <h2 style="font-size:2rem; margin-bottom:1rem;">We Have Received Your Project Details</h2>
+          <p style="color:var(--color-muted); font-size:0.95rem; margin-bottom:2rem;">
+            Thank you, <strong id="modalClientName" style="color:var(--color-ink);"></strong>. A Senior Color Estimator will review your specifications and reach out within <strong>24 business hours</strong> with your comprehensive itemized proposal.
+          </p>
+          <button type="button" class="btn-atelier btn-atelier-primary w-100" data-bs-dismiss="modal">
+            Return to Studio Overview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="contact.html" class="floating-estimate-cta" aria-label="Get a Free Estimate">
+    <span class="badge-pulse"></span>
+    <span>Get Free Estimate</span>
+    <i data-lucide="sparkles" style="width:15px;height:15px; color:var(--color-clay);"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-logo" style="color:var(--color-chalk);">
+              <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)"/>
+                <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)" fill-opacity="0.9"/>
+                <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+              </svg>
+              <div>THE COLOR ATELIER</div>
+            </a>
+            <p class="footer-desc">
+              Premium residential painting and bespoke color curation studio. Licensed, bonded, and insured architectural contractors serving discerning homeowners.
+            </p>
+            <!-- Social Icons -->
+            <div class="footer-social-list">
+              <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+              </a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Pinterest">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.546.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                </svg>
+              </a>
+              <a href="https://houzz.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Houzz">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.72 16.09v-4.18H7.91v4.18H3.09v7.91h9.63v-7.91zm0-16.09H3.09v7.91h4.82v-4.18h4.81zm8.19 0h-4.82v4.18h-3.37v3.73h8.19zm0 11.64h-8.19v3.73h3.37v4.18h4.82z"/>
+                </svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Disciplines</a></li>
+            <li><a href="color-consultation.html">Color Studio</a></li>
+            <li><a href="projects.html">Portfolio</a></li>
+            <li><a href="pricing-guide.html">Pricing Guide</a></li>
+            <li><a href="contact.html">Free Estimate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-3">
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html#interior">Interior Architectural Painting</a></li>
+            <li><a href="services.html#exterior">Exterior Weather Protection</a></li>
+            <li><a href="services.html#cabinets">Italian Lacquer Cabinetry</a></li>
+            <li><a href="services.html#trim">Fine Heritage Millwork</a></li>
+            <li><a href="color-consultation.html">Bespoke Color Direction</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <h4 class="footer-heading">Atelier Studio</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin" style="width:18px;height:18px;"></i>
+            <span>840 Atelier Boulevard, Suite 400<br>Design District, CA 90210</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" style="width:18px;height:18px;"></i>
+            <a href="tel:8005552656">(800) 555-COLOR / (800) 555-2656</a>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" style="width:18px;height:18px;"></i>
+            <a href="mailto:studio@thecoloratelier.com">studio@thecoloratelier.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 The Color Atelier Ltd. All rights reserved. Contractor License #CA-984210.</div>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy Policy</a>
+          <span>•</span>
+          <a href="#">Terms of Service</a>
+          <span>•</span>
+          <a href="#">Warranty Guarantee</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. URL Parameter Pre-population
+      const urlParams = new URLSearchParams(window.location.search);
+      const prefillAlert = document.getElementById('prefillAlert');
+      const prefillAlertText = document.getElementById('prefillAlertText');
+
+      let notices = [];
+
+      if (urlParams.get('palette')) {
+        notices.push(`Saved Palette: ${urlParams.get('palette')} (${urlParams.get('room') || 'Custom Room'})`);
+        const notes = document.getElementById('projectNotes');
+        if (notes) {
+          notes.value = `Selected Color Atelier Palette: ${urlParams.get('palette')} for ${urlParams.get('room') || 'Room'}.\n` + notes.value;
+        }
+      }
+
+      if (urlParams.get('estimateRange')) {
+        notices.push(`Estimated Price Range: ${urlParams.get('estimateRange')} (${urlParams.get('estimateSqft') || ''} sq.ft)`);
+        const sqftInput = document.getElementById('approxSqft');
+        if (sqftInput && urlParams.get('estimateSqft')) {
+          sqftInput.value = `${urlParams.get('estimateSqft')} sq. ft.`;
+        }
+      }
+
+      if (urlParams.get('service')) {
+        const serviceSelect = document.getElementById('serviceType');
+        const s = urlParams.get('service');
+        if (serviceSelect) {
+          if (s === 'Interior') serviceSelect.value = 'Interior Painting';
+          if (s === 'Exterior') serviceSelect.value = 'Exterior Painting';
+          if (s === 'Cabinets') serviceSelect.value = 'Cabinet Refinishing';
+          if (s === 'Trim') serviceSelect.value = 'Heritage Millwork';
+        }
+      }
+
+      if (notices.length > 0 && prefillAlert && prefillAlertText) {
+        prefillAlertText.textContent = notices.join(' • ');
+        prefillAlert.style.display = 'block';
+      }
+
+      // 2. Drag & Drop File Upload Simulation
+      const dropzone = document.getElementById('photoDropzone');
+      const fileInput = document.getElementById('fileUploadInput');
+      const previewWrap = document.getElementById('uploadPreviewWrap');
+
+      if (dropzone && fileInput) {
+        dropzone.addEventListener('click', () => fileInput.click());
+
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+          dropzone.classList.remove('dragover');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+          if (e.dataTransfer.files.length) {
+            handleFiles(e.dataTransfer.files);
+          }
+        });
+
+        fileInput.addEventListener('change', () => {
+          if (fileInput.files.length) {
+            handleFiles(fileInput.files);
+          }
+        });
+      }
+
+      function handleFiles(files) {
+        if (!previewWrap) return;
+        previewWrap.innerHTML = '';
+        Array.from(files).slice(0, 5).forEach(file => {
+          if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              const img = document.createElement('img');
+              img.src = e.target.result;
+              img.className = 'upload-thumb';
+              img.alt = 'Uploaded room photo';
+              previewWrap.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // 3. Form Submission Handling with celebration modal
+      const form = document.getElementById('estimateRequestForm');
+      const submitBtn = document.getElementById('submitEstimateBtn');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              <span>Transmitting Architectural Brief...</span>
+            `;
+          }
+
+          // Simulate asynchronous submission
+          setTimeout(() => {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = `
+                <span>Submit Free Estimate Request</span>
+                <i data-lucide="send" style="width:16px;height:16px;"></i>
+              `;
+            }
+
+            const clientNameVal = document.getElementById('clientName').value;
+            const modalName = document.getElementById('modalClientName');
+            if (modalName) modalName.textContent = clientNameVal || 'Valued Homeowner';
+
+            const modalEl = document.getElementById('estimateSuccessModal');
+            if (modalEl && window.bootstrap) {
+              const modal = new bootstrap.Modal(modalEl);
+              modal.show();
+            }
+
+            form.reset();
+            if (previewWrap) previewWrap.innerHTML = '';
+            if (prefillAlert) prefillAlert.style.display = 'none';
+
+            if (window.lucide) window.lucide.createIcons();
+          }, 800);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

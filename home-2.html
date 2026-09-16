@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home 2 — Color Immersion & Studio Edition | The Color Atelier</title>
+  <meta name="description" content="The Color Atelier Home 2 — Architectural residential painting studio edition with interactive split-hero transformation, curated seasonal palettes, and instant estimator.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+
+  <!-- Google Fonts & External Libraries -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Atelier Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/color-viewer.css">
+  <style>
+    /* Home 2 Unique Architectural Layout Styles */
+    .hero-split-modern {
+      min-height: 100vh;
+      background-color: var(--color-ink);
+      color: var(--color-chalk);
+      padding: 9rem 2rem 5rem;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-split-modern::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(circle at 70% 30%, rgba(184, 111, 82, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-preset-pills {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .preset-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--color-chalk);
+      padding: 0.4rem 0.9rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .preset-pill:hover,
+    .preset-pill.active {
+      background-color: var(--color-clay);
+      border-color: var(--color-clay);
+      color: #fff;
+    }
+    .palette-story-card {
+      background-color: var(--color-chalk);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .palette-story-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-5px);
+    }
+    .color-swatch-bar-horizontal {
+      display: flex;
+      height: 12px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header (≤ 1024px: LOGO + HAMBURGER ONLY) -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" aria-label="The Color Atelier Home">
+        <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)"/>
+          <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)" fill-opacity="0.9"/>
+          <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+        </svg>
+        <span>THE COLOR ATELIER</span>
+      </a>
+
+      <!-- Desktop Navigation (> 1024px) - Strictly Single Line -->
+      <nav class="desktop-nav-wrap">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="nav-link">Home 1</a></li>
+          <li><a href="home-2.html" class="nav-link active">Home 2</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="color-consultation.html" class="nav-link">Studio</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="pricing-guide.html" class="nav-link">Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta-group">
+        <!-- RTL Direction Toggle (Opposing Horizontal Arrows) -->
+        <button class="header-icon-btn btn-rtl-toggle" title="Toggle RTL Direction" aria-label="Toggle Text Direction">
+          <i data-lucide="arrow-left-right" style="width:17px;height:17px;"></i>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button class="header-icon-btn btn-theme-toggle" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+          <i data-lucide="moon" style="width:17px;height:17px;"></i>
+        </button>
+
+        <a href="contact.html" class="btn-atelier btn-atelier-primary">
+          <span>Free Estimate</span>
+          <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+        </a>
+
+        <!-- Hamburger Button (Active on Mobile, Tablet & 1024px) -->
+        <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile/Tablet Drawer Menu (≤ 1024px) -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="drawer-menu-label">Navigation</span>
+        <div class="d-flex align-items-center gap-2">
+          <button class="header-icon-btn btn-rtl-toggle" aria-label="Toggle RTL Direction" title="Toggle RTL">
+            <i data-lucide="arrow-left-right" style="width:16px;height:16px;"></i>
+          </button>
+          <button class="header-icon-btn btn-theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+            <i data-lucide="moon" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="drawer-nav-list">
+      <li>
+        <a href="index.html" class="drawer-link">
+          <span class="link-num">01A</span> Home 1 (Cinematic)
+        </a>
+      </li>
+      <li>
+        <a href="home-2.html" class="drawer-link active">
+          <span class="link-num">01B</span> Home 2 (Studio Edition)
+        </a>
+      </li>
+      <li>
+        <a href="services.html" class="drawer-link">
+          <span class="link-num">02</span> Services
+        </a>
+      </li>
+      <li>
+        <a href="color-consultation.html" class="drawer-link">
+          <span class="link-num">03</span> Color Consultation
+        </a>
+      </li>
+      <li>
+        <a href="projects.html" class="drawer-link">
+          <span class="link-num">04</span> Projects
+        </a>
+      </li>
+      <li>
+        <a href="pricing-guide.html" class="drawer-link">
+          <span class="link-num">05</span> Pricing Guide
+        </a>
+      </li>
+      <li>
+        <a href="contact.html" class="drawer-link">
+          <span class="link-num">06</span> Contact / Free Estimate
+        </a>
+      </li>
+    </ul>
+
+    <div class="drawer-footer">
+      <a href="contact.html" class="btn-atelier btn-atelier-clay w-100 drawer-cta-btn">
+        <span>Request Free Estimate</span>
+        <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+      </a>
+      <div style="font-size: 0.8rem; color: var(--color-muted); text-align: center;">
+        Direct Inquiries: <a href="tel:8005552656" style="color:var(--color-ink); font-weight:600;">(800) 555-COLOR</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Home 2: Interactive Split-Screen Hero -->
+    <section class="hero-split-modern">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Left Column: Editorial Headline & Actions -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="hero-eyebrow">Studio Edition // Concept 02</div>
+            <h1 class="hero-title" style="font-size: clamp(2.8rem, 5vw, 4.6rem); margin-bottom: 1.5rem;">
+              Every Room Has A Voice. <br><em>We Shape Its Color.</em>
+            </h1>
+            <p class="hero-subtitle" style="margin: 0 0 2rem; max-width: 520px;">
+              An architectural painting practice dedicated to the interaction of mineral pigments, shifting daylight, and pristine interior finishes.
+            </p>
+
+            <div class="hero-actions justify-content-start mb-4">
+              <a href="contact.html" class="btn-atelier btn-atelier-clay">
+                <span>Request Free Estimate</span>
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </a>
+              <a href="color-consultation.html" class="btn-atelier btn-atelier-outline-light">
+                <span>Open Color Studio</span>
+                <i data-lucide="palette" style="width:16px;height:16px;"></i>
+              </a>
+            </div>
+
+            <!-- Quick Preset Room Switcher -->
+            <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.25rem;">
+              <span style="font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(252,250,245,0.5);">Switch Live Hero Transformation:</span>
+              <div class="hero-preset-pills">
+                <button class="preset-pill active" id="heroTab1" data-before="image/3 (2).jpg" data-after="image/3 (1).jpg" data-spec-wall="Linen (#F3EFE7)" data-spec-trim="Chalk (#FCFAF5)" data-spec-accent="Moss (#777C67)" data-spec-finish="Satin Sheen">
+                  01. Living Salon
+                </button>
+                <button class="preset-pill" id="heroTab2" data-before="image/3 (13).jpg" data-after="image/3 (10).jpg" data-spec-wall="Chalk (#FCFAF5)" data-spec-trim="Linen (#F3EFE7)" data-spec-accent="Olive (#5B6149)" data-spec-finish="Lacquer Conversion">
+                  02. Chef's Kitchen
+                </button>
+                <button class="preset-pill" id="heroTab3" data-before="image/3 (22).jpg" data-after="image/3 (20).jpg" data-spec-wall="Warm Linen" data-spec-trim="Iron Ore (#353535)" data-spec-accent="Clay Terracotta" data-spec-finish="10-Yr Weather Guard">
+                  03. Modern Facade
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Before/After Split Drag Canvas -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="comparison-wrapper" id="home2HeroSlider" style="aspect-ratio: 4/3; box-shadow: 0 25px 60px rgba(0,0,0,0.6);">
+              <div class="comparison-image-layer">
+                <img src="image/3 (2).jpg" id="heroBeforeImg" alt="Before Color Transformation">
+                <span class="comparison-tag tag-before">Before</span>
+              </div>
+              <div class="comparison-after-layer">
+                <img src="image/3 (1).jpg" id="heroAfterImg" alt="After Color Transformation">
+                <span class="comparison-tag tag-after">After (Atelier Curated)</span>
+              </div>
+              <div class="comparison-handle" aria-label="Drag to compare">
+                <i data-lucide="chevrons-left-right" style="width:18px;height:18px;"></i>
+              </div>
+            </div>
+
+            <!-- Hero Color Specification readout -->
+            <div class="color-specs-bar" style="margin-top: 1.25rem; padding: 1rem 1.5rem; background: rgba(255,255,255,0.04);">
+              <div class="color-spec-item">
+                <div class="spec-swatch" id="heroSpecSwatch1" style="background-color: #F3EFE7; width:28px; height:28px;"></div>
+                <div class="spec-info">
+                  <span class="spec-label" style="font-size:0.65rem;">Main Surface</span>
+                  <span class="spec-value" id="heroSpecWall" style="font-size:1rem;">Linen (#F3EFE7)</span>
+                </div>
+              </div>
+              <div class="color-spec-item">
+                <div class="spec-swatch" id="heroSpecSwatch2" style="background-color: #777C67; width:28px; height:28px;"></div>
+                <div class="spec-info">
+                  <span class="spec-label" style="font-size:0.65rem;">Accent / Cabinets</span>
+                  <span class="spec-value" id="heroSpecAccent" style="font-size:1rem;">Moss (#777C67)</span>
+                </div>
+              </div>
+              <div class="color-spec-item">
+                <div class="spec-swatch" id="heroSpecSwatch3" style="background-color: #B86F52; width:28px; height:28px;"></div>
+                <div class="spec-info">
+                  <span class="spec-label" style="font-size:0.65rem;">Finish Sheen</span>
+                  <span class="spec-value" id="heroSpecFinish" style="font-size:1rem;">Satin (25% Sheen)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Benjamin Moore 9-Room Project Selector Grid -->
+    <section class="room-selection-section" id="roomSelectorGrid">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Personal Color Viewer® Selection</span>
+            <h2 class="section-title">Select A Room To Transform</h2>
+            <p class="section-desc mx-auto">
+              Choose from our curated architectural room templates below to begin visualizing custom palettes, sheen finishes, and light exposure.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3x3 Grid of 9 Rooms -->
+        <div class="room-grid-9" data-aos="fade-up">
+          <!-- 01 Bathroom -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/room_bathroom.jpg" alt="Bathroom Painting Transformation">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Bathroom</h3>
+              <a href="color-consultation.html?room=bathroom" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 02 Bedroom -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/room_bedroom.jpg" alt="Bedroom Architectural Painting">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Bedroom</h3>
+              <a href="color-consultation.html?room=bedroom" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 03 Dining Room -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/room_dining.jpg" alt="Dining Room Color Studio">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Dining Room</h3>
+              <a href="color-consultation.html?room=dining" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 04 Entryway -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/3 (16).jpg" alt="Entryway & Foyer Painting">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Entryway</h3>
+              <a href="color-consultation.html?room=entryway" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 05 Home Office -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/3 (32).jpg" alt="Home Office & Study Painting">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Home Office</h3>
+              <a href="color-consultation.html?room=office" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 06 Kids' Rooms -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/3 (27).jpg" alt="Kids Rooms & Nursery Painting">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Kids' Rooms</h3>
+              <a href="color-consultation.html?room=kids" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 07 Kitchen -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/3 (10).jpg" alt="Kitchen & Cabinet Refinishing">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Kitchen</h3>
+              <a href="color-consultation.html?room=kitchen" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 08 Living Room -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/3 (1).jpg" alt="Living Room & Fireplace Transformation">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Living Room</h3>
+              <a href="color-consultation.html?room=living" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+
+          <!-- 09 Exterior -->
+          <div class="bm-room-card">
+            <div class="bm-room-card-img">
+              <img src="image/3 (20).jpg" alt="Exterior Siding & Facade Painting">
+            </div>
+            <div class="bm-room-card-body">
+              <h3 class="bm-room-title">Exterior</h3>
+              <a href="color-consultation.html?room=exterior" class="btn-start-project">Start Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Seasonal Curated Palette Stories -->
+    <section class="section-padding bg-chalk">
+      <div class="container">
+        <div class="row align-items-end mb-5">
+          <div class="col-lg-8" data-aos="fade-right">
+            <span class="section-eyebrow">Atelier Color Forecast</span>
+            <h2 class="section-title">Palettes of the Season</h2>
+            <p class="section-desc">
+              Harmonized architectural palettes formulated to balance natural light exposure and complement natural wood and stone textures.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+            <a href="color-consultation.html" class="btn-atelier btn-atelier-outline">
+              <span>Explore All Palettes</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Story 1: Architectural Neutrals -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="palette-story-card">
+              <div class="color-swatch-bar-horizontal">
+                <div style="flex: 2; background: #F3EFE7;" title="Linen"></div>
+                <div style="flex: 1; background: #FCFAF5;" title="Chalk"></div>
+                <div style="flex: 1; background: #DFD9CE;" title="Pale Oak"></div>
+                <div style="flex: 1; background: #191919;" title="Ink"></div>
+              </div>
+              <div class="card-media" style="aspect-ratio: 16/10;">
+                <img src="image/3 (14).jpg" alt="The Architectural Linen Story">
+              </div>
+              <div class="card-body-editorial">
+                <span class="card-number">COLLECTION 01</span>
+                <h3 class="card-title" style="font-size:1.5rem;">The Linen & Chalk Monolith</h3>
+                <p>Airy, warm minimalist foundation providing seamless transitional flow through open-concept architectural spaces.</p>
+                <div style="background:var(--color-linen); padding:0.75rem; border-radius:var(--radius-xs); margin-top:auto; font-size:0.8rem;">
+                  <strong>Best For:</strong> High ceiling salons & North/East exposures.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story 2: Earth & Terracotta -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="palette-story-card">
+              <div class="color-swatch-bar-horizontal">
+                <div style="flex: 2; background: #B86F52;" title="Clay"></div>
+                <div style="flex: 1; background: #8C4E37;" title="Potters Earth"></div>
+                <div style="flex: 1; background: #F3EFE7;" title="Linen"></div>
+                <div style="flex: 1; background: #C5A880;" title="Sand"></div>
+              </div>
+              <div class="card-media" style="aspect-ratio: 16/10;">
+                <img src="image/3 (28).jpg" alt="The Clay Terracotta Story">
+              </div>
+              <div class="card-body-editorial">
+                <span class="card-number">COLLECTION 02</span>
+                <h3 class="card-title" style="font-size:1.5rem;">Terracotta & Sun-Fired Clay</h3>
+                <p>Rich mineral pigments imparting intimate warmth, Mediterranean grounding, and velvety light-absorbing comfort.</p>
+                <div style="background:var(--color-linen); padding:0.75rem; border-radius:var(--radius-xs); margin-top:auto; font-size:0.8rem;">
+                  <strong>Best For:</strong> Dining rooms, primary suites & West light.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story 3: Botanical Moss & Forest -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="palette-story-card">
+              <div class="color-swatch-bar-horizontal">
+                <div style="flex: 2; background: #777C67;" title="Moss"></div>
+                <div style="flex: 1; background: #5B6149;" title="Olive"></div>
+                <div style="flex: 1; background: #FCFAF5;" title="Chalk"></div>
+                <div style="flex: 1; background: #394236;" title="Forest"></div>
+              </div>
+              <div class="card-media" style="aspect-ratio: 16/10;">
+                <img src="image/3 (10).jpg" alt="The Botanical Moss Story">
+              </div>
+              <div class="card-body-editorial">
+                <span class="card-number">COLLECTION 03</span>
+                <h3 class="card-title" style="font-size:1.5rem;">Botanical Moss & Olive Branch</h3>
+                <p>Deep biophilic harmony uniting natural oak cabinetry, stone marble slabs, and brass fixtures in tailored European satin.</p>
+                <div style="background:var(--color-linen); padding:0.75rem; border-radius:var(--radius-xs); margin-top:auto; font-size:0.8rem;">
+                  <strong>Best For:</strong> Kitchen cabinetry, libraries & studies.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Disciplines Interactive Matrix -->
+    <section class="section-padding bg-chalk">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Scope of Craft</span>
+            <h2 class="section-title">The Four Pillars of Surface Mastery</h2>
+            <p class="section-desc mx-auto">
+              Precision execution backed by dustless HEPA containment, level-5 smoothing, and proprietary spray conversion.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4" data-aos="fade-up">
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">PILLAR 01</span>
+              <h3 class="card-title">Interior Finishes</h3>
+              <p>Level-5 drywall skim finishing, elimination of roller texture, zero-VOC Aura® application.</p>
+              <a href="services.html#interior" class="btn-atelier btn-atelier-outline mt-auto w-100">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">PILLAR 02</span>
+              <h3 class="card-title">Exterior Envelopes</h3>
+              <p>Elastomeric sealing, moisture barrier priming, 10-year non-fade UV protective warranties.</p>
+              <a href="services.html#exterior" class="btn-atelier btn-atelier-outline mt-auto w-100">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">PILLAR 03</span>
+              <h3 class="card-title">Cabinet Lacquering</h3>
+              <p>Off-site spray chamber conversion varnish, velvety satin flow, soft-close hardware tuning.</p>
+              <a href="services.html#cabinets" class="btn-atelier btn-atelier-outline mt-auto w-100">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">PILLAR 04</span>
+              <h3 class="card-title">Heritage Millwork</h3>
+              <p>Crown moulding enameling, wainscoting color-drenching, fine-line laser separation.</p>
+              <a href="services.html#trim" class="btn-atelier btn-atelier-outline mt-auto w-100">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Homes Designed for Better Living (Panoramic 8-Card Showcase) -->
+    <section class="panoramic-portfolio-section" id="panoramicPortfolio">
+      <div class="container-fluid px-lg-5">
+        <div class="row align-items-end mb-4">
+          <div class="col-lg-8" data-aos="fade-right">
+            <span class="section-eyebrow" style="letter-spacing: 0.22em; font-size: 0.75rem;">OUR PORTFOLIO</span>
+            <h2 class="section-title" style="font-size: clamp(2rem, 3.8vw, 3.2rem); margin-bottom: 0.5rem;">
+              Homes Designed <em class="font-italic-accent">for Better Living.</em>
+            </h2>
+            <p class="section-desc" style="font-size: 0.95rem; max-width: 820px; margin-bottom: 0;">
+              Explore our curated selection of residential interiors thoughtfully designed to reflect modern lifestyles, timeless elegance, and exceptional craftsmanship.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end d-none d-lg-block" data-aos="fade-left">
+            <a href="projects.html" class="btn-atelier btn-atelier-outline">
+              <span>View Full Gallery</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4x2 Panoramic Cards Grid -->
+        <div class="panoramic-grid-8" data-aos="fade-up">
+          <div class="panoramic-card">
+            <img src="image/3 (14).jpg" alt="Master Suite with Balcony">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Primary Suite & Balcony</div>
+              <div class="panoramic-card-tag">Pale Oak • Soft Sage Linen</div>
+            </div>
+          </div>
+
+          <div class="panoramic-card">
+            <img src="image/3 (4).jpg" alt="Living Media Wall with Warm Lighting">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Architectural Media Wall</div>
+              <div class="panoramic-card-tag">Atelier Ink • Walnut Satin</div>
+            </div>
+          </div>
+
+          <div class="panoramic-card">
+            <img src="image/3 (10).jpg" alt="Navy Kitchen & Marble Island">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Chef's Kitchen & Island</div>
+              <div class="panoramic-card-tag">Hale Navy • Chalk White</div>
+            </div>
+          </div>
+
+          <div class="panoramic-card">
+            <img src="image/3 (1).jpg" alt="Grand Dining and Living Salon">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Grand Salon & Dining</div>
+              <div class="panoramic-card-tag">Warm Linen • Velvet Matte</div>
+            </div>
+          </div>
+
+          <div class="panoramic-card">
+            <img src="image/3 (11).jpg" alt="Sunlit Living Lounge">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Sunlit Garden Lounge</div>
+              <div class="panoramic-card-tag">Linen • Sandstone Neutral</div>
+            </div>
+          </div>
+
+          <div class="panoramic-card">
+            <img src="image/3 (27).jpg" alt="Designer Kids Room & Bay Window">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Creative Study & Nursery</div>
+              <div class="panoramic-card-tag">Sage Whisper • Terracotta</div>
+            </div>
+          </div>
+
+          <div class="panoramic-card">
+            <img src="image/3 (16).jpg" alt="Backlit Console & Millwork">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Custom Backlit Millwork</div>
+              <div class="panoramic-card-tag">Clay Ochre • Fluted Trim</div>
+            </div>
+          </div>
+
+          <div class="panoramic-card">
+            <img src="image/room_bathroom.jpg" alt="Luxury Spa Bathroom">
+            <div class="panoramic-card-overlay">
+              <div class="panoramic-card-title">Minimalist Spa Bath</div>
+              <div class="panoramic-card-tag">Chalk White • Aura® Bath</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Quick Estimate Banner -->
+    <section class="section-padding-sm banner-investment-cta">
+      <div class="container">
+        <div class="row align-items-center justify-content-between g-4">
+          <div class="col-lg-7" data-aos="fade-right">
+            <span class="hero-eyebrow" style="color:var(--color-clay); margin-bottom:0.5rem;">Transparent Architectural Pricing</span>
+            <h3 class="banner-title" style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom:0.5rem;">Curious About Your Project Investment?</h3>
+            <p class="banner-desc" style="margin-bottom:0;">Use our real-time interactive painting cost estimator with itemized coatings and duration.</p>
+          </div>
+          <div class="col-lg-5 text-lg-end" data-aos="fade-left">
+            <a href="pricing-guide.html" class="btn-atelier btn-atelier-clay me-3">
+              <span>Open Cost Estimator</span>
+              <i data-lucide="calculator" style="width:16px;height:16px;"></i>
+            </a>
+            <a href="contact.html" class="btn-atelier btn-atelier-outline-light">
+              <span>Direct Quote</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Client Quotes & Editorial Endorsements -->
+    <section class="section-padding bg-linen">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Client Endorsements</span>
+            <h2 class="section-title">Recognized By Designers & Architects</h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="testimonial-card-editorial">
+              <p class="testimonial-quote">
+                “The precision of their cutlines against historic crown mouldings is unparalleled. They are our go-to painting contractor for every luxury residential commission.”
+              </p>
+              <div class="client-profile">
+                <img src="image/3 (40).jpg" alt="Architect" class="client-avatar">
+                <div>
+                  <div class="client-name">Harrison Sterling, AIA</div>
+                  <div class="client-loc">Principal, Sterling Architecture Studio</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="testimonial-card-editorial">
+              <p class="testimonial-quote">
+                “Their color consultation eliminated months of swatch anxiety. The finished living room feels twice as expansive and glows under evening illumination.”
+              </p>
+              <div class="client-profile">
+                <img src="image/3 (41).jpg" alt="Homeowner" class="client-avatar">
+                <div>
+                  <div class="client-name">Vivian & George Thorne</div>
+                  <div class="client-loc">Pacific Heights Townhome</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="testimonial-card-editorial">
+              <p class="testimonial-quote">
+                “Dustless sanding really made the difference. Flawless execution on our kitchen cabinets in Botanical Moss with zero downtime.”
+              </p>
+              <div class="client-profile">
+                <img src="image/3 (42).jpg" alt="Interior Designer" class="client-avatar">
+                <div>
+                  <div class="client-name">Camille Laurent</div>
+                  <div class="client-loc">Laurent Interior Design Studio</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta-section">
+      <div class="container">
+        <div class="final-cta-content" data-aos="zoom-in">
+          <span class="hero-eyebrow" style="color:var(--color-clay);">Let's Create</span>
+          <h2>Ready For Your Architectural Transformation?</h2>
+          <p>
+            Schedule your personalized color consultation or request an itemized free proposal.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="contact.html" class="btn-atelier btn-atelier-clay">
+              <span>Request Free Estimate</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </a>
+            <a href="projects.html" class="btn-atelier btn-atelier-outline-light">
+              <span>View Portfolio</span>
+              <i data-lucide="gallery-thumbnails" style="width:16px;height:16px;"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="contact.html" class="floating-estimate-cta" aria-label="Get a Free Estimate">
+    <span class="badge-pulse"></span>
+    <span>Get Free Estimate</span>
+    <i data-lucide="sparkles" style="width:15px;height:15px; color:var(--color-clay);"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-logo" style="color:var(--color-chalk);">
+              <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)"/>
+                <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)" fill-opacity="0.9"/>
+                <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+              </svg>
+              <div>THE COLOR ATELIER</div>
+            </a>
+            <p class="footer-desc">
+              Premium residential painting and bespoke color curation studio. Licensed, bonded, and insured architectural contractors serving discerning homeowners.
+            </p>
+            <!-- Social Icons -->
+            <div class="footer-social-list">
+              <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+              </a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Pinterest">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.546.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                </svg>
+              </a>
+              <a href="https://houzz.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Houzz">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.72 16.09v-4.18H7.91v4.18H3.09v7.91h9.63v-7.91zm0-16.09H3.09v7.91h4.82v-4.18h4.81zm8.19 0h-4.82v4.18h-3.37v3.73h8.19zm0 11.64h-8.19v3.73h3.37v4.18h4.82z"/>
+                </svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home 1</a></li>
+            <li><a href="home-2.html">Home 2</a></li>
+            <li><a href="services.html">Disciplines</a></li>
+            <li><a href="color-consultation.html">Color Studio</a></li>
+            <li><a href="projects.html">Portfolio</a></li>
+            <li><a href="pricing-guide.html">Pricing Guide</a></li>
+            <li><a href="contact.html">Free Estimate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-3">
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html#interior">Interior Architectural Painting</a></li>
+            <li><a href="services.html#exterior">Exterior Weather Protection</a></li>
+            <li><a href="services.html#cabinets">Italian Lacquer Cabinetry</a></li>
+            <li><a href="services.html#trim">Fine Heritage Millwork</a></li>
+            <li><a href="color-consultation.html">Bespoke Color Direction</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <h4 class="footer-heading">Atelier Studio</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin" style="width:18px;height:18px;"></i>
+            <span>840 Atelier Boulevard, Suite 400<br>Design District, CA 90210</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" style="width:18px;height:18px;"></i>
+            <a href="tel:8005552656">(800) 555-COLOR / (800) 555-2656</a>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" style="width:18px;height:18px;"></i>
+            <a href="mailto:studio@thecoloratelier.com">studio@thecoloratelier.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 The Color Atelier Ltd. All rights reserved. Contractor License #CA-984210.</div>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy Policy</a>
+          <span>•</span>
+          <a href="#">Terms of Service</a>
+          <span>•</span>
+          <a href="#">Warranty Guarantee</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/before-after.js"></script>
+
+  <script>
+    // Home 2 Interactive Preset Hero Switcher
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroTabs = [document.getElementById('heroTab1'), document.getElementById('heroTab2'), document.getElementById('heroTab3')];
+      const beforeImg = document.getElementById('heroBeforeImg');
+      const afterImg = document.getElementById('heroAfterImg');
+      const specWall = document.getElementById('heroSpecWall');
+      const specAccent = document.getElementById('heroSpecAccent');
+      const specFinish = document.getElementById('heroSpecFinish');
+
+      heroTabs.forEach(tab => {
+        if (!tab) return;
+        tab.addEventListener('click', (e) => {
+          heroTabs.forEach(t => t.classList.remove('active'));
+          e.currentTarget.classList.add('active');
+
+          const beforeSrc = e.currentTarget.dataset.before;
+          const afterSrc = e.currentTarget.dataset.after;
+          const wall = e.currentTarget.dataset.specWall;
+          const accent = e.currentTarget.dataset.specAccent;
+          const finish = e.currentTarget.dataset.specFinish;
+
+          if (beforeImg && beforeSrc) beforeImg.src = beforeSrc;
+          if (afterImg && afterSrc) afterImg.src = afterSrc;
+          if (specWall && wall) specWall.textContent = wall;
+          if (specAccent && accent) specAccent.textContent = accent;
+          if (specFinish && finish) specFinish.textContent = finish;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

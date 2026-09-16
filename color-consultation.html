@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Consultation & Personal Color Viewer | The Color Atelier</title>
+  <meta name="description" content="Explore our Benjamin Moore inspired Personal Color Viewer. Test curated architectural palettes, surface finishes, and sheen levels before painting your home.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/color-viewer.css">
+</head>
+<body>
+
+  <!-- Site Header (≤ 1024px: LOGO + HAMBURGER ONLY) -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" aria-label="The Color Atelier Home">
+        <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)"/>
+          <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)" fill-opacity="0.9"/>
+          <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+        </svg>
+        <span>THE COLOR ATELIER</span>
+      </a>
+
+      <!-- Desktop Navigation (> 1024px) - Strictly Single Line -->
+      <nav class="desktop-nav-wrap">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="nav-link">Home 1</a></li>
+          <li><a href="home-2.html" class="nav-link">Home 2</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="color-consultation.html" class="nav-link active">Studio</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="pricing-guide.html" class="nav-link">Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta-group">
+        <!-- RTL Direction Toggle (Opposing Horizontal Arrows) -->
+        <button class="header-icon-btn btn-rtl-toggle" title="Toggle RTL Direction" aria-label="Toggle Text Direction">
+          <i data-lucide="arrow-left-right" style="width:17px;height:17px;"></i>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button class="header-icon-btn btn-theme-toggle" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+          <i data-lucide="moon" style="width:17px;height:17px;"></i>
+        </button>
+
+        <a href="contact.html" class="btn-atelier btn-atelier-primary">
+          <span>Free Estimate</span>
+          <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+        </a>
+
+        <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile/Tablet Drawer Menu (≤ 1024px) -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="drawer-menu-label">Navigation</span>
+        <div class="d-flex align-items-center gap-2">
+          <button class="header-icon-btn btn-rtl-toggle" aria-label="Toggle RTL Direction" title="Toggle RTL">
+            <i data-lucide="arrow-left-right" style="width:16px;height:16px;"></i>
+          </button>
+          <button class="header-icon-btn btn-theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+            <i data-lucide="moon" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="drawer-nav-list">
+      <li><a href="index.html" class="drawer-link"><span class="link-num">01A</span> Home 1 (Cinematic)</a></li>
+      <li><a href="home-2.html" class="drawer-link"><span class="link-num">01B</span> Home 2 (Studio Edition)</a></li>
+      <li><a href="services.html" class="drawer-link"><span class="link-num">02</span> Services</a></li>
+      <li><a href="color-consultation.html" class="drawer-link active"><span class="link-num">03</span> Color Consultation</a></li>
+      <li><a href="projects.html" class="drawer-link"><span class="link-num">04</span> Projects</a></li>
+      <li><a href="pricing-guide.html" class="drawer-link"><span class="link-num">05</span> Pricing Guide</a></li>
+      <li><a href="contact.html" class="drawer-link"><span class="link-num">06</span> Contact / Free Estimate</a></li>
+    </ul>
+
+    <div class="drawer-footer">
+      <a href="contact.html" class="btn-atelier btn-atelier-clay w-100 drawer-cta-btn">
+        <span>Request Free Estimate</span>
+        <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+      </a>
+      <div style="font-size: 0.8rem; color: var(--color-muted); text-align: center;">
+        Direct Inquiries: <a href="tel:8005552656" style="color:var(--color-ink); font-weight:600;">(800) 555-COLOR</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="page-header-content" data-aos="fade-up">
+        <span class="hero-eyebrow" style="color:var(--color-clay);">The Color Atelier Studio</span>
+        <h1>Personal Color Viewer & Consultation</h1>
+        <p>
+          Color is not merely decorative; it changes spatial perception, mood, and architectural form. Test our curated palettes in live digital environments or work one-on-one with our color architects.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Personal Color Viewer (Signature BM-Style Visualizer) -->
+    <section class="section-padding bg-linen">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Interactive Studio Tool</span>
+            <h2 class="section-title">Personal Color Viewer</h2>
+            <p class="section-desc mx-auto">
+              Select an architectural setting, tap surface pins, and test our signature palettes with live light reflectance (LRV) and sheen specs.
+            </p>
+          </div>
+        </div>
+
+        <div class="color-viewer-container" id="personalColorViewer" data-aos="fade-up">
+          <div class="viewer-header-toolbar">
+            <div class="viewer-title-box">
+              <span class="viewer-badge">Live Interactive Studio</span>
+              <span style="font-weight: 500; font-size: 0.95rem;">Select Room & Surface</span>
+            </div>
+            <div class="viewer-room-tabs">
+              <button class="room-tab-btn active" data-room="living">Modern Living</button>
+              <button class="room-tab-btn" data-room="kitchen">Parisian Kitchen</button>
+              <button class="room-tab-btn" data-room="bedroom">Master Suite</button>
+              <button class="room-tab-btn" data-room="exterior">Exterior Facade</button>
+              <button class="room-tab-btn" data-room="dining">Heritage Dining</button>
+            </div>
+          </div>
+
+          <div class="viewer-workspace">
+            <!-- Stage / Room Canvas -->
+            <div class="viewer-stage">
+              <div class="viewer-canvas-wrap">
+                <img src="image/3 (1).jpg" alt="Interactive Room Canvas" class="viewer-room-img">
+                <div class="viewer-tint-layer"></div>
+                <div class="viewer-accent-layer"></div>
+                <div class="viewer-sheen-layer"></div>
+                <div class="viewer-markers-wrap"></div>
+              </div>
+            </div>
+
+            <!-- Right Panel Controls -->
+            <div class="viewer-panel">
+              <div class="panel-header">
+                <span class="section-label" style="margin-bottom: 0.25rem;">Active Surface</span>
+                <div class="surface-selector-group">
+                  <button class="surface-btn active" data-surface="wall">Main Walls</button>
+                  <button class="surface-btn" data-surface="accent">Cabinet / Accent</button>
+                  <button class="surface-btn" data-surface="trim">Trim & Moulding</button>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <div class="section-label">
+                  <span>Palette Collection</span>
+                </div>
+                <select class="form-select-atelier palette-category-select">
+                  <option value="neutrals">Architectural Neutrals</option>
+                  <option value="clays">Earth, Terracotta & Clay</option>
+                  <option value="botanicals">Forest & Botanical Moss</option>
+                  <option value="inks">Dramatic Inks & Charcoals</option>
+                </select>
+
+                <div class="swatch-grid mt-3"></div>
+              </div>
+
+              <div class="panel-section">
+                <div class="section-label">Sheen & Finish Reflection</div>
+                <div class="finish-selector-list">
+                  <div class="finish-option active" data-finish="Satin (25% Sheen)" data-sheen-opacity="0.18">
+                    <span class="finish-name">Satin</span>
+                    <span class="finish-sheen">25% Sheen — Balanced & Velvet</span>
+                  </div>
+                  <div class="finish-option" data-finish="Eggshell (12% Sheen)" data-sheen-opacity="0.10">
+                    <span class="finish-name">Eggshell</span>
+                    <span class="finish-sheen">12% Sheen — Soft Diffused</span>
+                  </div>
+                  <div class="finish-option" data-finish="Matte (3% Sheen)" data-sheen-opacity="0.05">
+                    <span class="finish-name">Matte</span>
+                    <span class="finish-sheen">3% Sheen — Deep Light Absorbing</span>
+                  </div>
+                  <div class="finish-option" data-finish="Semi-Gloss (55% Sheen)" data-sheen-opacity="0.30">
+                    <span class="finish-name">Semi-Gloss</span>
+                    <span class="finish-sheen">55% Sheen — High Durability</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-section" style="background-color: var(--color-chalk);">
+                <div class="section-label">Selected Palette Specifications</div>
+                <div class="palette-summary-card">
+                  <div class="summary-row">
+                    <span class="summary-label">Main Wall:</span>
+                    <span class="summary-val wall-spec-val">Linen (#F3EFE7)</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Trim & Detail:</span>
+                    <span class="summary-val trim-spec-val">Chalk (#FCFAF5)</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Accent / Cabinets:</span>
+                    <span class="summary-val accent-spec-val">Moss (#777C67)</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Finish:</span>
+                    <span class="summary-val finish-spec-val">Satin (25% Sheen)</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Active LRV:</span>
+                    <span class="summary-val lrv-spec-val">82%</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Undertone:</span>
+                    <span class="summary-val undertone-spec-val">Warm Neutral — Airy & Organic</span>
+                  </div>
+                </div>
+
+                <button class="btn-atelier btn-atelier-primary w-100 mt-3 btn-export-palette">
+                  <span>Transfer To Free Estimate</span>
+                  <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Natural Lighting & Orientation Guide -->
+    <section class="section-padding bg-chalk">
+      <div class="container">
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-8" data-aos="fade-right">
+            <span class="section-eyebrow">Color Science</span>
+            <h2 class="section-title">The Science of Directional Daylight</h2>
+            <p class="section-desc">
+              A paint color changes continuously from dawn to twilight. We analyze your home's orientation to select pigments that harmonize under shifting Kelvin temperatures.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4" data-aos="fade-up">
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">ORIENTATION 01</span>
+              <h3 class="card-title">North-Facing Rooms</h3>
+              <p>Receives cool, bluish, diffused light all day. Cool greys can appear sterile or chilly.</p>
+              <div style="background:var(--color-linen); padding:0.75rem; border-radius:var(--radius-xs); margin-top:auto;">
+                <strong style="font-size:0.8rem; color:var(--color-clay); display:block;">RECOMMENDED PALETTE</strong>
+                <span style="font-size:0.85rem; color:var(--color-ink); font-weight:500;">Warm Linens, Creamy Chalks, Soft Terracotta undertones.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">ORIENTATION 02</span>
+              <h3 class="card-title">South-Facing Rooms</h3>
+              <p>Bathed in intense, warm, golden sunlight throughout the midday. Amplifies warm undertones.</p>
+              <div style="background:var(--color-linen); padding:0.75rem; border-radius:var(--radius-xs); margin-top:auto;">
+                <strong style="font-size:0.8rem; color:var(--color-moss); display:block;">RECOMMENDED PALETTE</strong>
+                <span style="font-size:0.85rem; color:var(--color-ink); font-weight:500;">Sage Greens, Deep Botanical Moss, Crisp Architectural Inks.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">ORIENTATION 03</span>
+              <h3 class="card-title">East-Facing Rooms</h3>
+              <p>Bright, warm yellow-white light at sunrise, transitioning into cooler shade by afternoon.</p>
+              <div style="background:var(--color-linen); padding:0.75rem; border-radius:var(--radius-xs); margin-top:auto;">
+                <strong style="font-size:0.8rem; color:var(--color-clay); display:block;">RECOMMENDED PALETTE</strong>
+                <span style="font-size:0.85rem; color:var(--color-ink); font-weight:500;">Warm Greiges, Pale Oak, and soft botanical undertones.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-editorial p-4">
+              <span class="card-number">ORIENTATION 04</span>
+              <h3 class="card-title">West-Facing Rooms</h3>
+              <p>Cool morning shadows yielding to dramatic, intense reddish-gold light during late afternoon.</p>
+              <div style="background:var(--color-linen); padding:0.75rem; border-radius:var(--radius-xs); margin-top:auto;">
+                <strong style="font-size:0.8rem; color:var(--color-ink); display:block;">RECOMMENDED PALETTE</strong>
+                <span style="font-size:0.85rem; color:var(--color-ink); font-weight:500;">Subtle earthy clays, grounding neutrals, balanced charcoals.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation Packages -->
+    <section class="section-padding bg-linen">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Professional Advisory</span>
+            <h2 class="section-title">Color Consultation Packages</h2>
+            <p class="section-desc mx-auto">
+              Our color consultations are complimentary with any contracted painting project over $3,500, or available as a standalone architectural service.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 justify-content-center" data-aos="fade-up">
+          <div class="col-lg-5">
+            <div class="card-editorial p-4 p-md-5">
+              <span class="card-number">PACKAGE 01 // ESSENTIAL</span>
+              <h3 class="card-title">Virtual Color Direction</h3>
+              <div style="font-size:2.2rem; font-family:var(--font-serif); color:var(--color-ink); margin: 0.5rem 0 1.25rem;">
+                $350 <span style="font-size:0.9rem; font-family:var(--font-sans); color:var(--color-muted);">/ Up to 3 Rooms</span>
+              </div>
+              <p>Ideal for clients with architectural floorplans seeking curated digital palettes and sheen recommendations.</p>
+              <ul class="card-specs-list">
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> 60-Minute Video Consultation</li>
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> 3 Bespoke Digital Moodboards</li>
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> Mailed Peel-and-Stick 8x8 Color Swatches</li>
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> Credited 100% toward our painting contract</li>
+              </ul>
+              <a href="contact.html?package=VirtualConsult" class="btn-atelier btn-atelier-outline w-100 mt-auto">Book Virtual Session</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-editorial p-4 p-md-5" style="border: 2px solid var(--color-clay); position:relative;">
+              <span style="position:absolute; top:1.25rem; right:1.25rem; background:var(--color-clay); color:#fff; font-size:0.7rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:var(--radius-xs); text-transform:uppercase;">Most Popular</span>
+              <span class="card-number">PACKAGE 02 // MASTER ATELIER</span>
+              <h3 class="card-title">In-Home Architectural Consultation</h3>
+              <div style="font-size:2.2rem; font-family:var(--font-serif); color:var(--color-clay); margin: 0.5rem 0 1.25rem;">
+                $650 <span style="font-size:0.9rem; font-family:var(--font-sans); color:var(--color-muted);">/ Full Residence</span>
+              </div>
+              <p>Comprehensive in-home session with our Principal Color Architect. Direct light meter testing and live sample brushouts on your walls.</p>
+              <ul class="card-specs-list">
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> 2-Hour In-Home Light & Surface Analysis</li>
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> Live On-Wall Sample Application (Up to 6 colors)</li>
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> Complete Room-by-Room Specification Binder</li>
+                <li><i data-lucide="check" style="width:14px;height:14px;"></i> 100% Free with painting project > $3,500</li>
+              </ul>
+              <a href="contact.html?package=InHomeConsult" class="btn-atelier btn-atelier-clay w-100 mt-auto">Schedule In-Home Consultation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="contact.html" class="floating-estimate-cta" aria-label="Get a Free Estimate">
+    <span class="badge-pulse"></span>
+    <span>Get Free Estimate</span>
+    <i data-lucide="sparkles" style="width:15px;height:15px; color:var(--color-clay);"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-logo" style="color:var(--color-chalk);">
+              <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)"/>
+                <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)" fill-opacity="0.9"/>
+                <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+              </svg>
+              <div>THE COLOR ATELIER</div>
+            </a>
+            <p class="footer-desc">
+              Premium residential painting and bespoke color curation studio. Licensed, bonded, and insured architectural contractors serving discerning homeowners.
+            </p>
+            <!-- Social Icons -->
+            <div class="footer-social-list">
+              <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+              </a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Pinterest">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.546.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                </svg>
+              </a>
+              <a href="https://houzz.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Houzz">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.72 16.09v-4.18H7.91v4.18H3.09v7.91h9.63v-7.91zm0-16.09H3.09v7.91h4.82v-4.18h4.81zm8.19 0h-4.82v4.18h-3.37v3.73h8.19zm0 11.64h-8.19v3.73h3.37v4.18h4.82z"/>
+                </svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="LinkedIn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Disciplines</a></li>
+            <li><a href="color-consultation.html">Color Studio</a></li>
+            <li><a href="projects.html">Portfolio</a></li>
+            <li><a href="pricing-guide.html">Pricing Guide</a></li>
+            <li><a href="contact.html">Free Estimate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-3">
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html#interior">Interior Architectural Painting</a></li>
+            <li><a href="services.html#exterior">Exterior Weather Protection</a></li>
+            <li><a href="services.html#cabinets">Italian Lacquer Cabinetry</a></li>
+            <li><a href="services.html#trim">Fine Heritage Millwork</a></li>
+            <li><a href="color-consultation.html">Bespoke Color Direction</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <h4 class="footer-heading">Atelier Studio</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin" style="width:18px;height:18px;"></i>
+            <span>840 Atelier Boulevard, Suite 400<br>Design District, CA 90210</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" style="width:18px;height:18px;"></i>
+            <a href="tel:8005552656">(800) 555-COLOR / (800) 555-2656</a>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" style="width:18px;height:18px;"></i>
+            <a href="mailto:studio@thecoloratelier.com">studio@thecoloratelier.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 The Color Atelier Ltd. All rights reserved. Contractor License #CA-984210.</div>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy Policy</a>
+          <span>•</span>
+          <a href="#">Terms of Service</a>
+          <span>•</span>
+          <a href="#">Warranty Guarantee</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/color-viewer.js"></script>
+</body>
+</html>
