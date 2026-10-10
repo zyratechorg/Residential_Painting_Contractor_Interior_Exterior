@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAOS();
   initHeaderScroll();
   initActiveNavLink();
+  initFAQAccordion();
 });
 
 /**
@@ -188,4 +189,27 @@ function initAOS() {
       disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
   }
+}
+
+/**
+ * FAQ Accordion Initializer
+ */
+function initFAQAccordion() {
+  const faqHeaders = document.querySelectorAll('.faq-header');
+  faqHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+      const parent = header.closest('.faq-item');
+      if (!parent) return;
+      const wasActive = parent.classList.contains('active');
+
+      const group = parent.closest('.faq-card-group');
+      if (group) {
+        group.querySelectorAll('.faq-item').forEach(item => {
+          if (item !== parent) item.classList.remove('active');
+        });
+      }
+
+      parent.classList.toggle('active', !wasActive);
+    });
+  });
 }

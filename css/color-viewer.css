@@ -139,27 +139,59 @@
 /* Interactive Surface Markers */
 .surface-marker {
   position: absolute;
-  width: 34px;
-  height: 34px;
-  background-color: rgba(25, 25, 25, 0.85);
+  width: 36px;
+  height: 36px;
+  background-color: rgba(18, 18, 18, 0.92);
   backdrop-filter: blur(8px);
-  border: 2px solid var(--color-chalk);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid #FFFFFF !important;
   border-radius: 50%;
-  color: var(--color-chalk);
+  color: #FFFFFF !important;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
   z-index: 15;
+}
+
+.surface-marker i,
+.surface-marker svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 2.5px !important;
 }
 
 .surface-marker:hover,
 .surface-marker.active {
   transform: scale(1.2);
-  background-color: var(--color-clay);
-  border-color: #fff;
+  background-color: var(--color-clay) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 20px rgba(184, 111, 82, 0.7);
+}
+
+[data-theme="dark"] .surface-marker {
+  background-color: rgba(22, 22, 22, 0.96) !important;
+  border: 2px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.4), 0 4px 14px rgba(0, 0, 0, 0.9) !important;
+}
+
+[data-theme="dark"] .surface-marker i,
+[data-theme="dark"] .surface-marker svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 2.5px !important;
+}
+
+[data-theme="dark"] .surface-marker:hover,
+[data-theme="dark"] .surface-marker.active {
+  background-color: var(--color-clay) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 22px rgba(184, 111, 82, 0.85) !important;
 }
 
 .marker-label {

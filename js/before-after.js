@@ -66,7 +66,8 @@ class BeforeAfterSlider {
 
   setPosition(percent) {
     if (this.afterLayer) {
-      this.afterLayer.style.width = `${percent}%`;
+      this.afterLayer.style.clipPath = `polygon(0 0, ${percent}% 0, ${percent}% 100%, 0 100%)`;
+      this.afterLayer.style.webkitClipPath = `polygon(0 0, ${percent}% 0, ${percent}% 100%, 0 100%)`;
     }
     if (this.handle) {
       this.handle.style.left = `${percent}%`;

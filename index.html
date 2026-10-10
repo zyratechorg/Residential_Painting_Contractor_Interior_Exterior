@@ -29,14 +29,20 @@
   <!-- Site Header (≤ 1024px: LOGO + HAMBURGER ONLY) -->
   <header class="site-header">
     <div class="header-container">
-      <a href="index.html" class="brand-logo" aria-label="The Color Atelier Home">
-        <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)" />
-          <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)"
-            fill-opacity="0.9" />
-          <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5" />
+      <a href="index.html" class="brand-logo" aria-label="The Color Atelier">
+        <svg class="brand-symbol-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="36" height="36" rx="6" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.3"/>
+          <path d="M7 33L20 7L33 33" stroke="#B86F52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 24H28" stroke="#777C67" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="18" r="3" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+          <circle cx="20" cy="7" r="2" fill="#B86F52"/>
+          <circle cx="7" cy="33" r="2" fill="#777C67"/>
+          <circle cx="33" cy="33" r="2" fill="#777C67"/>
         </svg>
-        <span>THE COLOR ATELIER</span>
+        <div class="brand-text-block">
+          <span class="brand-title">THE COLOR ATELIER</span>
+          <span class="brand-tagline">ARCHITECTURAL CONTRACTOR</span>
+        </div>
       </a>
 
       <!-- Desktop Navigation (> 1024px) - Strictly Single Line -->
@@ -241,14 +247,14 @@
             <div class="comparison-wrapper" id="heroBeforeAfter">
               <!-- Before Image Layer -->
               <div class="comparison-image-layer">
-                <img src="image/3 (2).jpg" alt="Living Room Before Painting Transformation">
-                <span class="comparison-tag tag-before">Before (Dull Ochre)</span>
+                <img src="image/living_before_curated.jpg" alt="Living Room Before Architectural Painting Transformation">
+                <span class="comparison-tag tag-before">Before (Raw & Unfinished)</span>
               </div>
 
               <!-- After Image Layer -->
               <div class="comparison-after-layer">
-                <img src="image/3 (1).jpg" alt="Living Room After Architectural Atelier Color">
-                <span class="comparison-tag tag-after">After (Atelier Curated)</span>
+                <img src="image/living_after_curated.jpg" alt="Living Room After Architectural Atelier Color">
+                <span class="comparison-tag tag-after">After (Atelier Curated Linen & Chalk)</span>
               </div>
 
               <!-- Interactive Draggable Handle -->
@@ -290,6 +296,18 @@
                   <span class="spec-value">Satin — Low Reflectance</span>
                 </div>
               </div>
+            </div>
+
+            <!-- Signature Section CTAs -->
+            <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap mt-4" data-aos="fade-up">
+              <a href="contact.html" class="btn-atelier btn-atelier-clay">
+                <span>Get a Free Quote</span>
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </a>
+              <a href="projects.html" class="btn-atelier btn-atelier-outline-light">
+                <span>View Our Work</span>
+                <i data-lucide="eye" style="width:16px;height:16px;"></i>
+              </a>
             </div>
           </div>
         </div>
@@ -406,6 +424,171 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section" id="whyChooseUs">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">The Atelier Advantage</span>
+            <h2 class="section-title">Why Discerning Homeowners Choose Us</h2>
+            <p class="section-desc mx-auto">
+              We bridge the gap between traditional painting crews and bespoke architectural studios, delivering an elevated residential experience with museum-grade precision.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Pillar 1 -->
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="why-card">
+              <div class="why-icon-wrap">
+                <i data-lucide="wind" style="width:26px;height:26px;"></i>
+              </div>
+              <h3 class="why-title">Zero-Dust HEPA Sanding</h3>
+              <p class="why-desc">
+                Festool HEPA-filtered vacuum extraction eliminates 99.9% of airborne dust, protecting your fine art, furnishings, and indoor air quality.
+              </p>
+              <div class="why-metric">
+                <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+                <span>99.9% Air Purity</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="why-card">
+              <div class="why-icon-wrap">
+                <i data-lucide="palette" style="width:26px;height:26px;"></i>
+              </div>
+              <h3 class="why-title">Benjamin Moore Master Certified</h3>
+              <p class="why-desc">
+                Exclusively certified in Aura®, Scuff-X®, and Advance® fine enamels, ensuring rich color depth, washability, and fade-resistant pigment saturation.
+              </p>
+              <div class="why-metric">
+                <i data-lucide="award" style="width:16px;height:16px;"></i>
+                <span>Certified Master</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="why-card">
+              <div class="why-icon-wrap">
+                <i data-lucide="sun-medium" style="width:26px;height:26px;"></i>
+              </div>
+              <h3 class="why-title">Raking Light Quality Control</h3>
+              <p class="why-desc">
+                Every surface is audited under high-lumen grazing LED light angles to identify micro-imperfections, guaranteeing Level 5 museum-smooth finishes.
+              </p>
+              <div class="why-metric">
+                <i data-lucide="check-circle" style="width:16px;height:16px;"></i>
+                <span>Level 5 Planar Smooth</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="why-card">
+              <div class="why-icon-wrap">
+                <i data-lucide="file-check" style="width:26px;height:26px;"></i>
+              </div>
+              <h3 class="why-title">10-Year Written Guarantee</h3>
+              <p class="why-desc">
+                Licensed (#CA-984210), bonded, and supported by $5,000,000 general liability insurance with a comprehensive transferable warranty.
+              </p>
+              <div class="why-metric">
+                <i data-lucide="lock" style="width:16px;height:16px;"></i>
+                <span>10-Year Warranty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section CTA Actions -->
+        <div class="cta-actions-row" data-aos="fade-up">
+          <a href="services.html" class="btn-atelier btn-atelier-primary">
+            <span>Explore Services</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+          </a>
+          <a href="color-consultation.html" class="btn-atelier btn-atelier-clay">
+            <span>Book a Consultation</span>
+            <i data-lucide="calendar" style="width:16px;height:16px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Painting Process / How It Works Section -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Methodology & Execution</span>
+            <h2 class="section-title">Our Painting Process</h2>
+            <p class="section-desc mx-auto">
+              Every commission follows our structured five-stage architectural protocol, ensuring impeccable finishes, zero surprises, and respect for your home.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-grid-modern" data-aos="fade-up">
+          <div class="process-card-modern">
+            <div class="process-step-num">01</div>
+            <h3 class="process-card-title">Discovery & Consultation</h3>
+            <p class="process-card-desc">
+              We assess your space, analyze daylight conditions and architectural geometry, and curate tailored Benjamin Moore or Farrow & Ball palettes.
+            </p>
+          </div>
+
+          <div class="process-card-modern">
+            <div class="process-step-num">02</div>
+            <h3 class="process-card-title">Containment & Masking</h3>
+            <p class="process-card-desc">
+              Flooring is shielded with heavy-duty Ram Board; furnishings are sealed with static poly film. Dust containment zones are pressurized.
+            </p>
+          </div>
+
+          <div class="process-card-modern">
+            <div class="process-step-num">03</div>
+            <h3 class="process-card-title">HEPA Surface Prep</h3>
+            <p class="process-card-desc">
+              Level 5 skimming, micro-crack caulking, and Festool HEPA dust-extracted sanding eliminate imperfections without airborne dust.
+            </p>
+          </div>
+
+          <div class="process-card-modern">
+            <div class="process-step-num">04</div>
+            <h3 class="process-card-title">Master Application</h3>
+            <p class="process-card-desc">
+              High-build bonding primers followed by two coats of premium architectural enamel or Aura® matte, applied with zero brush or roller marks.
+            </p>
+          </div>
+
+          <div class="process-card-modern">
+            <div class="process-step-num">05</div>
+            <h3 class="process-card-title">Raking Light Audit</h3>
+            <p class="process-card-desc">
+              Rigorous inspection under 3000K oblique lighting before final white-glove cleanup, client walkthrough, and 10-year warranty delivery.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-actions-row" data-aos="fade-up">
+          <a href="contact.html" class="btn-atelier btn-atelier-clay">
+            <span>Get a Free Quote</span>
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+          <a href="projects.html" class="btn-atelier btn-atelier-outline">
+            <span>View Our Work</span>
+            <i data-lucide="eye" style="width:16px;height:16px;"></i>
+          </a>
         </div>
       </div>
     </section>
@@ -820,54 +1003,188 @@
       </div>
     </section>
 
-    <!-- 06. The 5-Step Architectural Process -->
-    <section class="section-padding bg-chalk" id="process">
+    <!-- 06. Our Painting Process / How It Works -->
+    <section class="process-section" id="process">
       <div class="container">
         <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
           <div class="col-lg-8">
-            <span class="section-eyebrow">The Atelier Standard</span>
-            <h2 class="section-title">The 5-Step Transformation Process</h2>
+            <span class="section-eyebrow">Precision Methodology</span>
+            <h2 class="section-title">Our Painting Process: How It Works</h2>
             <p class="section-desc mx-auto">
-              From our initial lighting analysis to the final white-glove reveal, our methodology guarantees pristine
-              architectural results.
+              A transparent, 5-stage architectural protocol engineered for perfection from initial color consultation to final walk-through.
             </p>
           </div>
         </div>
 
-        <div class="process-timeline" data-aos="fade-up" data-aos-delay="150">
-          <div class="process-step-card">
-            <div class="step-num">01</div>
-            <h3 class="step-title">Consult</h3>
-            <p class="step-desc">In-home architectural color consultation evaluating natural daylight angles, artificial
-              lumens, and structural undertones.</p>
+        <div class="process-grid-modern" data-aos="fade-up" data-aos-delay="150">
+          <!-- Step 1 -->
+          <div class="process-card-modern">
+            <div class="process-step-num">01</div>
+            <h3 class="process-card-title">Color & Architectural Consultation</h3>
+            <p class="process-card-desc">
+              In-home walkthrough evaluating natural daylight, artificial lumens, and room undertones. We provide physical large-format swatches and a transparent, itemized fixed-price proposal.
+            </p>
           </div>
 
-          <div class="process-step-card">
-            <div class="step-num">02</div>
-            <h3 class="step-title">Prepare</h3>
-            <p class="step-desc">Zero-dust HEPA vacuum sanding, masking of all millwork and hardware, and level-5
-              drywall skim repair.</p>
+          <!-- Step 2 -->
+          <div class="process-card-modern">
+            <div class="process-step-num">02</div>
+            <h3 class="process-card-title">Surface Protection & HEPA Sanding</h3>
+            <p class="process-card-desc">
+              All hardwood floors, furnishings, and hardware are hermetically shielded with heavy-gauge Ram Board and plastic. Festool HEPA dustless sanding removes existing imperfections cleanly.
+            </p>
           </div>
 
-          <div class="process-step-card">
-            <div class="step-num">03</div>
-            <h3 class="step-title">Paint</h3>
-            <p class="step-desc">Application of premium multi-layer coatings using fine-finish sprayers and handcrafted
-              lamb's wool rollers.</p>
+          <!-- Step 3 -->
+          <div class="process-card-modern">
+            <div class="process-step-num">03</div>
+            <h3 class="process-card-title">Precision Coating Application</h3>
+            <p class="process-card-desc">
+              Application of Benjamin Moore Aura® or Scuff-X® using fine-finish sprayers and lamb's wool micro-rollers, achieving uniform mil-thickness without lap marks or roller stipple.
+            </p>
           </div>
 
-          <div class="process-step-card">
-            <div class="step-num">04</div>
-            <h3 class="step-title">Refine</h3>
-            <p class="step-desc">Multi-angle halogen light inspection, laser-sharp edge de-taping, touch-up perfection,
-              and hardware reinstall.</p>
+          <!-- Step 4 -->
+          <div class="process-card-modern">
+            <div class="process-step-num">04</div>
+            <h3 class="process-card-title">Multi-Angle Raking Light Inspection</h3>
+            <p class="process-card-desc">
+              Our lead project manager audits each wall under high-intensity grazing LED lights. Laser-sharp edge de-taping and micro-detail touch-ups ensure razor-clean architectural transitions.
+            </p>
           </div>
 
-          <div class="process-step-card">
-            <div class="step-num">05</div>
-            <h3 class="step-title">Reveal</h3>
-            <p class="step-desc">Full walkthrough with client, delivery of labeled touch-up atelier jars, and signed
-              10-year warranty certificate.</p>
+          <!-- Step 5 -->
+          <div class="process-card-modern">
+            <div class="process-step-num">05</div>
+            <h3 class="process-card-title">White-Glove Reveal & Warranty</h3>
+            <p class="process-card-desc">
+              Comprehensive client walk-through, full vacuum clean-up, labeled touch-up jars in custom atelier boxes, and delivery of your signed 10-Year Craftsmanship Warranty certificate.
+            </p>
+          </div>
+        </div>
+
+        <!-- Process Section CTAs -->
+        <div class="cta-actions-row" data-aos="fade-up">
+          <a href="contact.html" class="btn-atelier btn-atelier-clay">
+            <span>Get a Free Quote</span>
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+          <a href="projects.html" class="btn-atelier btn-atelier-outline">
+            <span>View Our Work</span>
+            <i data-lucide="eye" style="width:16px;height:16px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-4" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Client Clarifications</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-desc mx-auto">
+              Everything you need to know about our residential painting methodology, schedules, surface preparation, and color consultations.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-card-group" data-aos="fade-up" data-aos-delay="100">
+          <!-- FAQ 1 -->
+          <div class="faq-item active">
+            <button class="faq-header" aria-expanded="true">
+              <span>How long does a typical interior or exterior painting project take?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>
+                Project timelines depend on square footage and preparation level. A single room or master suite typically takes 1–2 business days; a full luxury interior (3,000–5,000 sq.ft) averages 4–7 days. Complete exterior restoration generally takes 5–9 days depending on weather and architectural ornamentation. All start dates and completion milestones are written into your contract.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>Can our family and pets remain in the home during painting?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>
+                Yes. We use zero-VOC and ultra-low-VOC coatings (such as Benjamin Moore Aura® and Natura®), combined with Festool HEPA vacuum extraction equipment that traps 99.9% of dust particles. Our craftsmen work methodically section-by-section, sealing off active work zones so your family experiences minimal disruption and zero harsh chemical fumes.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>What brands and grades of paint do you apply?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>
+                We exclusively utilize premium architectural lines, primarily Benjamin Moore Aura® (Color Lock® technology for richer undertones), Regal® Select, Scuff-X® (commercial-grade scuff resistance), and Advance® Waterborne Alkyd for silky, furniture-grade cabinet and millwork finishes. For exterior surfaces, we apply Aura® Waterborne Exterior or specialized elastomeric coatings.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>How does the complimentary architectural color consultation work?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>
+                Our certified color architect visits your residence with curated large-format swatch boards. We analyze your room's natural daylight angles, artificial fixture lumens, floor stains, and architectural trim styles. We then prepare a customized digital palette specification with precise sheen and LRV recommendations.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>Are you fully licensed, bonded, and insured?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>
+                Yes. We hold an active California State Painting Contractor License (#CA-984210), carry $5,000,000 in Commercial General Liability Insurance, provide full Workers' Compensation coverage on every team member, and are EPA Lead-Safe Certified (NAT-8491). Proof of insurance certificates are supplied with every proposal.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>Do you provide a written warranty on your workmanship?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>
+                Every project is backed by our comprehensive 10-Year Craftsmanship Guarantee covering against blistering, peeling, or premature coating degradation. Upon final walkthrough, you receive a signed certificate of warranty along with labeled jars of touch-up paint for each specified architectural plane.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ CTA Box -->
+        <div class="cta-banner-box" data-aos="fade-up">
+          <h3 style="font-family:var(--font-serif); font-size:1.8rem; margin-bottom:0.6rem; color:var(--color-ink);">Have a Question Not Listed Here?</h3>
+          <p style="font-size:0.95rem; color:var(--color-muted); max-width:560px; margin:0 auto 1.25rem;">
+            Our lead estimator and architectural color consultants are ready to answer your specific spatial questions.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="contact.html" class="btn-atelier btn-atelier-clay">
+              <span>Get a Free Quote</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </a>
+            <a href="color-consultation.html" class="btn-atelier btn-atelier-primary">
+              <span>Book a Consultation</span>
+              <i data-lucide="calendar" style="width:16px;height:16px;"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -955,6 +1272,197 @@
       </div>
     </section>
 
+    <!-- Service Areas Section -->
+    <section class="service-areas-section" id="serviceAreas">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Regional Architectural Coverage</span>
+            <h2 class="section-title">Areas We Proudly Serve</h2>
+            <p class="section-desc mx-auto">
+              Delivering bespoke interior transformations, exterior weather protection, and certified color curation across premier Southern California communities.
+            </p>
+          </div>
+        </div>
+
+        <div class="service-areas-grid" data-aos="fade-up" data-aos-delay="100">
+          <!-- Area 1 -->
+          <div class="service-area-card">
+            <span class="area-zone-badge">Zone 01 // Platinum Corridor</span>
+            <h3 class="area-title">Beverly Hills & Holmby Hills</h3>
+            <p class="area-desc">
+              Historic estates, Spanish Colonial revivals, and mid-century architectural landmarks demanding museum-grade surface finishing.
+            </p>
+            <div class="area-perks">
+              <span class="area-pill">Historic Estates</span>
+              <span class="area-pill">Level 5 Skim</span>
+              <span class="area-pill">Fine Lacquer</span>
+            </div>
+          </div>
+
+          <!-- Area 2 -->
+          <div class="service-area-card">
+            <span class="area-zone-badge">Zone 02 // Pacific Coast</span>
+            <h3 class="area-title">Pacific Palisades & Malibu</h3>
+            <p class="area-desc">
+              Oceanfront residences requiring marine-grade elastomeric exterior coatings and salt-resistant architectural finishes.
+            </p>
+            <div class="area-perks">
+              <span class="area-pill">Coastal Weather Guard</span>
+              <span class="area-pill">UV Resistance</span>
+              <span class="area-pill">Siding Preservation</span>
+            </div>
+          </div>
+
+          <!-- Area 3 -->
+          <div class="service-area-card">
+            <span class="area-zone-badge">Zone 03 // Westside Enclaves</span>
+            <h3 class="area-title">Bel Air & Brentwood</h3>
+            <p class="area-desc">
+              Gated compounds and grand private salons tailored with curated Benjamin Moore Linen and botanical moss aesthetics.
+            </p>
+            <div class="area-perks">
+              <span class="area-pill">Grand Salons</span>
+              <span class="area-pill">High Ceilings</span>
+              <span class="area-pill">Zero-Dust HEPA</span>
+            </div>
+          </div>
+
+          <!-- Area 4 -->
+          <div class="service-area-card">
+            <span class="area-zone-badge">Zone 04 // Coastal Modern</span>
+            <h3 class="area-title">Santa Monica & Venice</h3>
+            <p class="area-desc">
+              Architectural contemporary residences, lofts, and urban villas requiring scuff-resistant architectural enamel and clean lines.
+            </p>
+            <div class="area-perks">
+              <span class="area-pill">Contemporary Lofts</span>
+              <span class="area-pill">Scuff-X® Satin</span>
+              <span class="area-pill">Sharp Cutlines</span>
+            </div>
+          </div>
+
+          <!-- Area 5 -->
+          <div class="service-area-card">
+            <span class="area-zone-badge">Zone 05 // Heritage Valley</span>
+            <h3 class="area-title">Pasadena & San Marino</h3>
+            <p class="area-desc">
+              Craftsman heritage estates and traditional architectural homes requiring fine timber trim restoration and period-accurate color matching.
+            </p>
+            <div class="area-perks">
+              <span class="area-pill">Heritage Millwork</span>
+              <span class="area-pill">Period Palettes</span>
+              <span class="area-pill">Fine Casing</span>
+            </div>
+          </div>
+
+          <!-- Area 6 -->
+          <div class="service-area-card">
+            <span class="area-zone-badge">Zone 06 // South Coast</span>
+            <h3 class="area-title">Newport Coast & Laguna Beach</h3>
+            <p class="area-desc">
+              Luxury multi-tier coastal estates and bespoke villas with dedicated project management and white-glove clean up.
+            </p>
+            <div class="area-perks">
+              <span class="area-pill">Estate Packages</span>
+              <span class="area-pill">Cabinet Lacquer</span>
+              <span class="area-pill">Full Consultation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Areas Section CTAs -->
+        <div class="cta-actions-row" data-aos="fade-up">
+          <a href="contact.html" class="btn-atelier btn-atelier-clay">
+            <span>Get a Free Quote</span>
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+          <a href="services.html" class="btn-atelier btn-atelier-primary">
+            <span>Explore Services</span>
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">Clear Answers</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-desc mx-auto">
+              Everything you need to know about our preparation, coatings, scheduling, and warranty guarantees.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-card-group" data-aos="fade-up">
+          <div class="faq-item active">
+            <button class="faq-header" aria-expanded="true">
+              <span>What makes The Color Atelier different from standard residential painters?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>We operate as an architectural studio rather than a volume contractor. Every project includes HEPA dustless sanding, raking light quality audits, certified master technicians, and bespoke color consultation with large-format physical drawdowns.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>How do you protect our home and belongings during interior painting?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>We install commercial-grade Ram Board on all hard surfaces, heavy drop cloths on carpets, and static plastic zip-walls to seal off work areas. Our Festool sanding equipment extracts 99.97% of airborne dust at the source.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>Which paint brands and formulations do you recommend and apply?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>We are certified specialists in Benjamin Moore Aura®, Scuff-X®, Advance® Waterborne Alkyd, and Farrow & Ball Estate & Modern emulsions. All formulations are zero-VOC or ultra-low VOC for safe indoor air quality.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>How long does a typical interior or exterior painting project take?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>A single room or master suite typically takes 1–2 days. A full interior residence (3,000–5,000 sq. ft.) takes approximately 5–8 days. We provide a guaranteed start and completion timeline in your written agreement.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>Do you provide written warranties on your work?</span>
+              <div class="faq-icon-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></div>
+            </button>
+            <div class="faq-body">
+              <p>Yes. Every residential project is backed by our transferable 10-year craftsmanship warranty against peeling, bubbling, or improper adhesion, backed by our $5M general liability coverage and California State Contractor License (#CA-984210).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-actions-row" data-aos="fade-up">
+          <a href="contact.html" class="btn-atelier btn-atelier-clay">
+            <span>Get a Free Quote</span>
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+          <a href="color-consultation.html" class="btn-atelier btn-atelier-primary">
+            <span>Book a Consultation</span>
+            <i data-lucide="calendar" style="width:16px;height:16px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 08. Final Call to Action -->
     <section class="final-cta-section">
       <div class="container">
@@ -993,14 +1501,20 @@
       <div class="row g-4">
         <div class="col-lg-4">
           <div class="footer-brand">
-            <a href="index.html" class="brand-logo" style="color:var(--color-chalk);">
-              <svg class="brand-symbol-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="5" y="5" width="18" height="18" rx="2" fill="#B86F52" transform="rotate(15 14 14)" />
-                <rect x="13" y="11" width="18" height="18" rx="2" fill="#777C67" transform="rotate(-15 22 20)"
-                  fill-opacity="0.9" />
-                <circle cx="21" cy="19" r="4" fill="#FCFAF5" stroke="#191919" stroke-width="1.5" />
+            <a href="index.html" class="brand-logo" aria-label="The Color Atelier">
+              <svg class="brand-symbol-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="36" height="36" rx="6" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <path d="M7 33L20 7L33 33" stroke="#B86F52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 24H28" stroke="#777C67" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="20" cy="18" r="3" fill="#FCFAF5" stroke="#191919" stroke-width="1.5"/>
+                <circle cx="20" cy="7" r="2" fill="#B86F52"/>
+                <circle cx="7" cy="33" r="2" fill="#777C67"/>
+                <circle cx="33" cy="33" r="2" fill="#777C67"/>
               </svg>
-              <div>THE COLOR ATELIER</div>
+              <div class="brand-text-block">
+                <span class="brand-title" style="color:var(--color-chalk);">THE COLOR ATELIER</span>
+                <span class="brand-tagline">ARCHITECTURAL CONTRACTOR</span>
+              </div>
             </a>
             <p class="footer-desc">
               Premium residential painting and bespoke color curation studio. Licensed, bonded, and insured
